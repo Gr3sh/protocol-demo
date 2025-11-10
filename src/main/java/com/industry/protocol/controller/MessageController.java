@@ -15,6 +15,6 @@ public class MessageController {
     @PostMapping("/receive")
     public void receiveMessage(@RequestBody MessageDTO messageDTO) {
         System.out.println("收到消息: " + messageDTO.getMessage());
-        plcService.sendToPLC(messageDTO.getMessage());
+        plcService.handlePLCMessage(messageDTO.getMessage());
     }
 }
